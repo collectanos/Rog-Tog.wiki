@@ -3,7 +3,7 @@
 ***
 
 ### The structure of mods:
-* The folder where the sprites are stored is "Any name"
+* The folder where the sprites are stored is called "Any Name".(the folder should be in the mod folder)
 
 1. `Sprites`
 
