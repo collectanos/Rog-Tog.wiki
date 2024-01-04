@@ -22,4 +22,4 @@
 ***
 
 ### Support for mods:
-- `Weapons`
+- [Weapons](https://github.com/collectanos/Rog-Tog/wiki/Weapons)
