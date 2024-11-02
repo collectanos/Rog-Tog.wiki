@@ -3,14 +3,16 @@
 ***
 
 ### The structure of mods:
-* The folder where the sprites are stored is called "Any Name".(the folder should be in the mod folder)
-
-1. `Sprites`
 
 * The mod folder
-1. `logo (128x128)`
-2. `init.json`
-3. `"Weapons" folder (if the mod adds weapons)`
+```
+your_mod/
+├── Init.json
+├── img/
+│   └── weapons/
+└── weapons/
+    └── your_weapons.json
+```
 
 * init.json
 
