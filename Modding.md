@@ -57,7 +57,12 @@ your_mod/
 
 ```Description: Defines the visual shape of bullets fired by the weapon```
 
-```Values: "square", "circle", "triangle", "oval", "rectangle"```
+```Possible Values:```
+* "square"
+* "circle"
+* "triangle"
+* "oval"
+* "rectangle"
 
 > [!IMPORTANT]
 > Default value is "square" if not specified
