@@ -53,29 +53,53 @@ your_mod/
 
 ***
 
-# reload
+## reload
 ```Type: Integer```
 
-Description: Time in milliseconds to reload the weapon.
-Range: 50-5000
-Note: This significantly affects weapon balance.
-type_shoot
-Type: Integer
-Description: Determines the shooting pattern of the weapon.
-Possible Values:
+```Description: Time in milliseconds to reload the weapon.```
+
+```Range: 50-5000```
+> [!IMPORTANT]  
+> This significantly affects weapon balance.
+
+***
+
+## type_shoot
+```Type: Integer```
+
+```Description: Determines the shooting pattern of the weapon.```
+
+```Possible Values:
 1: Single shot
 2: Triple spread
 3: Eight-directional burst
-delay
-Type: Integer
-Description: Time in milliseconds between shots.
-Range: 1-1000
-Note: Lower values result in a faster firing rate.
-bullet_per_clip
-Type: Integer
-Description: Number of bullets in each magazine.
-Range: 1-5000, or -1 for infinite
-Note: Use -1 for weapons that don't need reloading.
+```
+
+***
+
+## delay
+```Type: Integer```
+
+```Description: Time in milliseconds between shots.```
+
+```Range: 1-1000```
+
+> [!IMPORTANT] 
+> Lower values result in a faster firing rate.
+
+***
+
+## bullet_per_clip
+```Type: Integer```
+
+```Description: Number of bullets in each magazine.```
+
+```Range: 1-5000, or -1 for infinite```
+> [!IMPORTANT] 
+> Use -1 for weapons that don't need reloading.
+
+***
+
 auto_shoot
 Type: Boolean
 Description: Determines if the weapon can be fired by holding the shoot button.
