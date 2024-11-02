@@ -19,6 +19,10 @@
 `"title": "test mod",`
 
 `"description": "test",`
+
+`"version": "0.0.1",`
+
+`"author": "Kokram"`
 ***
 
 ### Support for mods:
