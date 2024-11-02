@@ -107,21 +107,40 @@ your_mod/
 * true: Automatic fire
 * false: Semi-automatic (requires button press for each shot)
 
+***
 
-count_clip
-Type: Integer
-Description: Total number of magazines the weapon has.
-Range: 1-5000, or -1 for infinite
-Note: Use -1 for weapons with unlimited ammo.
-die
-Type: Integer
-Description: Lifetime of bullets in milliseconds before they disappear.
-Range: 500-3000
-Note: Affects the effective range of the weapon.
-image
-Type: String
-Description: Path to the weapon's sprite image, relative to your mod's directory.
-Format: PNG recommended
-Size: 32x32 pixels ideal
+## count_clip
+```Type: Integer```
+
+```Description: Total number of magazines the weapon has.```
+
+```Range: 1-5000, or -1 for infinite```
+> [!IMPORTANT] 
+> Use -1 for weapons with unlimited ammo.
+
+***
+
+## die
+```Type: Integer```
+
+```Description: Lifetime of bullets in milliseconds before they disappear.```
+
+```Range: 500-3000```
+> [!IMPORTANT] 
+>Affects the effective range of the weapon.
+
+***
+
+## image
+```Type: String```
+
+```Description: Path to the weapon's sprite image, relative to your mod's directory.```
+
+```Format: PNG recommended```
+
+```Size: 32x32 pixels ideal```
+
+***
+
 ### Support for mods:
 - [Weapons](https://github.com/collectanos/Rog-Tog/wiki/Weapons)
