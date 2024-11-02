@@ -32,12 +32,11 @@ your_mod/
 
 ```Description: Determines the weapon's tier and rarity.```
 
-```Possible Values:
-"green": Common weapons
-"blue": Uncommon weapons
-"red": Rare weapons
-"gold": Legendary weapons
-```
+```Possible Values:```
+* "green": Common weapons
+* "blue": Uncommon weapons
+* "red": Rare weapons
+* "gold": Legendary weapons
 
 ***
 
@@ -69,11 +68,10 @@ your_mod/
 
 ```Description: Determines the shooting pattern of the weapon.```
 
-```Possible Values:
-1: Single shot
-2: Triple spread
-3: Eight-directional burst
-```
+```Possible Values:```
+* 1: Single shot
+* 2: Triple spread
+* 3: Eight-directional burst
 
 ***
 
@@ -100,12 +98,16 @@ your_mod/
 
 ***
 
-auto_shoot
-Type: Boolean
-Description: Determines if the weapon can be fired by holding the shoot button.
-Possible Values:
-true: Automatic fire
-false: Semi-automatic (requires button press for each shot)
+## auto_shoot
+```Type: Boolean```
+
+```Description: Determines if the weapon can be fired by holding the shoot button.```
+
+```Possible Values:```
+* true: Automatic fire
+* false: Semi-automatic (requires button press for each shot)
+
+
 count_clip
 Type: Integer
 Description: Total number of magazines the weapon has.
