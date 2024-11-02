@@ -52,6 +52,30 @@ your_mod/
 
 ***
 
+## bullet_shape
+```Type: String```
+
+```Description: Defines the visual shape of bullets fired by the weapon```
+
+```Values: "square", "circle", "triangle", "oval", "rectangle"```
+
+> [!IMPORTANT]
+> Default value is "square" if not specified
+
+***
+
+## bullet_color
+```Type: Array[3]```
+
+```Description: RGB color values for bullet. Each value should be between 0-255```
+
+```Format: [R, G, B]```
+
+> [!IMPORTANT]
+> If not specified, defaults to yellow for player weapons and red for enemy weapons
+
+***
+
 ## reload
 ```Type: Integer```
 
