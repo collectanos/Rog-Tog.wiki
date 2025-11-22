@@ -1,175 +1,67 @@
-# Here you will learn how to create mods for Rog-Togs!
+# Modding
 
-***
+## 📁 Structure of a Mod
 
-### The structure of mods:
+A mod is a folder placed in `Data/mods/`. Its structure must be:
 
-* The mod folder
 ```
 your_mod/
 ├── Init.json
+├── logo.png
 ├── img/
 │   └── weapons/
+│       └── your_weapon_icon.png
 └── weapons/
-    └── your_weapons.json
+    └── your_weapon.json
 ```
 
-* init.json
+> All paths in JSON are **relative to the mod folder root**.
 
-`"logo": "test.jpg",`
+---
 
-`"title": "test mod",`
+## 📄 `Init.json`
 
-`"description": "test",`
+This file describes the mod and lists its content. Required fields:
 
-`"version": "0.0.1",`
+```json
+{
+  "title": "My Mod",
+  "version": "1.0.0",
+  "author": "YourName",
+  "logo": "logo.png",
+  "description": "Adds new weapons.",
+  "weapon": [
+    "weapons/weapon1.json",
+    "weapons/weapon2.json"
+  ]
+}
+```
 
-`"author": "Kokram"`
-***
-# Properties
-## race
-```Type: String```
+- `title`, `version`, `author`, `logo`, `description`, `weapon` — **required**.
+- `logo` must be a valid image file in the mod root.
+- `weapon` is an array of paths to weapon JSON files (relative to mod root).
 
-```Description: Determines the weapon's tier and rarity.```
+---
 
-```Possible Values:```
-* "green": Common weapons
-* "blue": Uncommon weapons
-* "red": Rare weapons
-* "gold": Legendary weapons
+## 🔌 Enabling a Mod
 
-***
+1. Place your mod folder into `Data/mods/`.
+2. Launch the game.
+3. Go to **Mods** in main menu.
+4. Click the mod card — a green indicator means it’s active.
+5. Restart the game (or reload via `O` key in-game) for changes to apply.
 
-## dmg
-```Type: Integer```
+Active mods are saved in `Data/json/Active_mod.json`.
 
-```Description: The base damage dealt by each bullet.```
+---
 
-```Range: 10-200```
+## 📌 Important Notes
 
-> [!IMPORTANT] 
-> Higher tier weapons should generally have higher damage.
-
-***
-
-## bullet_shape
-```Type: String```
-
-```Description: Defines the visual shape of bullets fired by the weapon```
-
-```Possible Values:```
-* "square"
-* "circle"
-* "triangle"
-* "oval"
-* "rectangle"
-
-> [!IMPORTANT]
-> Default value is "square" if not specified
-
-***
-
-## bullet_color
-```Type: Array[3]```
-
-```Description: RGB color values for bullet. Each value should be between 0-255```
-
-```Format: [R, G, B]```
-
-> [!IMPORTANT]
-> If not specified, defaults to yellow for player weapons and red for enemy weapons
-
-***
-
-## reload
-```Type: Integer```
-
-```Description: Time in milliseconds to reload the weapon.```
-
-```Range: 50-5000```
-> [!IMPORTANT]  
-> This significantly affects weapon balance.
-
-***
-
-## type_shoot
-```Type: Integer```
-
-```Description: Determines the shooting pattern of the weapon.```
-
-```Possible Values:```
-* 1: Single shot
-* 2: Triple spread
-* 3: Eight-directional burst
-
-***
-
-## delay
-```Type: Integer```
-
-```Description: Time in milliseconds between shots.```
-
-```Range: 1-1000```
-
-> [!IMPORTANT] 
-> Lower values result in a faster firing rate.
-
-***
-
-## bullet_per_clip
-```Type: Integer```
-
-```Description: Number of bullets in each magazine.```
-
-```Range: 1-5000, or -1 for infinite```
-> [!IMPORTANT] 
-> Use -1 for weapons that don't need reloading.
-
-***
-
-## auto_shoot
-```Type: Boolean```
-
-```Description: Determines if the weapon can be fired by holding the shoot button.```
-
-```Possible Values:```
-* true: Automatic fire
-* false: Semi-automatic (requires button press for each shot)
-
-***
-
-## count_clip
-```Type: Integer```
-
-```Description: Total number of magazines the weapon has.```
-
-```Range: 1-5000, or -1 for infinite```
-> [!IMPORTANT] 
-> Use -1 for weapons with unlimited ammo.
-
-***
-
-## die
-```Type: Integer```
-
-```Description: Lifetime of bullets in milliseconds before they disappear.```
-
-```Range: 500-3000```
-> [!IMPORTANT] 
->Affects the effective range of the weapon.
-
-***
-
-## image
-```Type: String```
-
-```Description: Path to the weapon's sprite image, relative to your mod's directory.```
-
-```Format: PNG recommended```
-
-```Size: 32x32 pixels ideal```
-
-***
-
-### Support for mods:
-- [Weapons](https://github.com/collectanos/Rog-Tog/wiki/Weapons)
+- The game loads `Data/json/Weapons.json` **first**, then merges all active mod weapons (`|=` operator).
+- If two weapons have the same name, the **mod weapon overwrites** the base one.
+- Weapon icons must be PNG or JPG. Recommended size: **32×32**.
+- Paths in `image` fields inside weapon JSONs are resolved relative to the **mod folder**, e.g.:
+  ```json
+  "image": "img/weapons/laser.png"
+  ```
+  → loads `your_mod/img/weapons/laser.png`.
